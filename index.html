@@ -2,8 +2,8 @@
 <html lang="en" data-scene="c" data-dish="coffee">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Coffee, home-baked brownies and all-day breakfast in Kengeri, Bengaluru. Browse the Art of Indulgence café menu and order online.">
-<title>Art of Indulgence — Kengeri, Bengaluru</title>
+<meta name="description" content="Coffee, home-baked brownies and all-day breakfast in Kambipura, Bengaluru. Browse the Art of Indulgence café menu and order online.">
+<title>Art of Indulgence — Kambipura, Bengaluru</title>
 <script>try{if(localStorage.getItem('aoi-motion')==='off')document.documentElement.classList.add('still')}catch{}</script>
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="story.css">
@@ -27,13 +27,13 @@
 <nav><button id="motion" aria-label="Motion" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" fill="none"/><path class="pause" stroke="currentColor" stroke-width="2" d="M10 8v8m4-8v8"/><path class="play" fill="currentColor" d="m10 7 7 5-7 5z"/></svg></button>
 <a class="aboutNav" href="about.html">About</a>
 <a class="menu" href="menu.html">Menu</a>
-<a class="order" target="_blank" rel="noopener" href="https://www.zomato.com/bangalore/art-of-indulgence-kengeri-bangalore/order">Order online <svg><use href="#arrow"/></svg></a></nav></header>
+<a class="order" href="menu.html">Order online <svg><use href="#arrow"/></svg></a></nav></header>
 
 <main>
 <section id="reel" aria-label="Art of Indulgence">
 <div class="viewport">
 <div id="c">
-<div class="poster"><div class="kicker">Kengeri, Bengaluru</div><h1>Coffee</h1></div>
+<div class="poster"><div class="kicker">Kambipura, Bengaluru</div><h1>Coffee</h1></div>
 <div class="stage art">
  <div class="lift"><div class="arrival">
  <div class="object cold"><img src="sources/photos/IT_1243643075-signature-cold-coffee-300-ml.jpg" alt="AOI Signature Cold Coffee"></div>
@@ -42,7 +42,7 @@
 </div>
 <div id="beans" aria-hidden="true"></div>
 <div class="controls">
-<div class="choices" role="group" aria-label="Featured menu"><button data-show="coffee" aria-pressed="true">Coffee</button><button data-show="dessert" aria-pressed="false">Dessert</button></div>
+<a class="keyJump" href="#kitchen">Skip to kitchen</a><div class="choices" role="group" aria-label="Featured menu"><button data-show="coffee" aria-pressed="true">Coffee</button><button data-show="dessert" aria-pressed="false">Dessert</button></div>
 <div class="caption" aria-live="polite"><span>Signature Cold Coffee</span></div>
 </div>
 </div>
@@ -50,6 +50,7 @@
  <div class="tasting">
   <h2>Menu</h2>
   <div id="picks" aria-label="Featured dishes"></div>
+  <a class="full jump" href="#kitchen">Kitchen ↓</a>
   <a class="full" href="menu.html">Full menu <svg><use href="#arrow"/></svg></a>
  </div>
  <div class="target"></div>
@@ -71,6 +72,21 @@
  <button id="next" aria-label="Next dessert"><svg><use href="#arrow"/></svg></button>
  </div>
  </div>
+</section>
+<section id="kitchen" aria-label="From the kitchen" data-course="0">
+ <div class="linen" aria-hidden="true"></div>
+ <div class="courseIntro">
+ <div class="eyeline">From the kitchen</div>
+ <h2 id="courseTitle">Pasta</h2>
+ <div class="courses" role="group" aria-label="Kitchen categories">
+ <button aria-pressed="true">Pasta</button><button aria-pressed="false">Breakfast</button><button aria-pressed="false">Mains</button>
+ </div></div>
+ <div class="dinner" aria-hidden="true">
+ <img src="assets/plate-0.svg" alt="" width="610" height="610">
+ <img src="assets/plate-1.svg" alt="" width="610" height="610" hidden>
+ <img src="assets/plate-2.svg" alt="" width="610" height="610" hidden>
+ </div>
+ <div class="courseList" aria-live="polite"></div>
 </section>
 <section id="visit" aria-labelledby="diary-title">
  <div class="diaryHead">
@@ -97,9 +113,13 @@
  <div class="street">
   <div class="invitation">
    <div class="eyeline">Bengaluru, India</div>
-   <h2>Meet us in<br><i>Kengeri.</i></h2>
-   <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Art+Of+Indulgence+Cafe+Kengeri+Bengaluru" rel="noopener" target="_blank">Get directions <svg><use href="#arrow"/></svg></a>
+   <h2>Meet us in<br><i>Kambipura.</i></h2>
+   <p class="address">Hotel Grand Palais<br>1001/1009, Kengeri Hobli<br>Kambipura, Bengaluru 560074</p>
+   <a class="map" href="https://maps.app.goo.gl/sU6mR7VoZjyrYY5B6?g_st=iw" rel="noopener" target="_blank">Get directions <svg><use href="#arrow"/></svg></a>
   </div>
+  <div class="mapPanel"><iframe title="Art of Indulgence at Hotel Grand Palais, Kambipura on Google Maps" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?cid=8386795175817104097&amp;output=embed"></iframe></div>
+ </div>
+ <div class="facadeRow">
   <svg class="storefront" viewBox="0 0 600 355" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <defs>
    <g id="pot"><path d="M-21 -50H21L15 0H-15Z" fill="var(--ivy)"/><path d="M-19 -39H19M-14 -32L-11 -6M-5 -32L-4 -6M5 -32L4 -6M14 -32L11 -6"/>

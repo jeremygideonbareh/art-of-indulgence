@@ -2,8 +2,8 @@
 <html lang="en" data-scene="c" data-dish="coffee">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Coffee, home-baked brownies and all-day breakfast in Kengeri, Bengaluru. Browse the Art of Indulgence café menu and order online.">
-<title>Menu · Art of Indulgence — Kengeri, Bengaluru</title>
+<meta name="description" content="Coffee, home-baked brownies and all-day breakfast in Kambipura, Bengaluru. Browse the Art of Indulgence café menu and order online.">
+<title>Menu · Art of Indulgence — Kambipura, Bengaluru</title>
 <script>try{if(localStorage.getItem('aoi-motion')==='off')document.documentElement.classList.add('still')}catch{}</script>
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="menu.css">
@@ -26,11 +26,11 @@
 <nav><button id="motion" aria-label="Motion" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" fill="none"/><path class="pause" stroke="currentColor" stroke-width="2" d="M10 8v8m4-8v8"/><path class="play" fill="currentColor" d="m10 7 7 5-7 5z"/></svg></button>
 <a class="aboutNav" href="about.html">About</a>
 <a href="index.html" class="menu">Home</a>
-<button class="order bag" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16l1 14H3zM8 10V6a4 4 0 0 1 8 0v4"/></svg>Cart <b id="count">0</b></button></nav></header>
+<button class="order bag" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16l1 14H3zM8 10V6a4 4 0 0 1 8 0v4"/></svg><span>Cart <b id="count">0</b><small id="cartSum"></small></span></button></nav></header>
 
 <main>
 <section class="mast">
- <div><div class="kicker">Kengeri, Bengaluru</div><h1>Menu</h1></div>
+ <div><div class="kicker">Kambipura, Bengaluru</div><h1>Menu</h1></div>
  <div id="arrangement" aria-hidden="true">
  <i></i><i></i>
  <img class="cake" alt="" src="sources/photos/IT_1266579924-choco-chip-brownie.jpg">
@@ -41,6 +41,7 @@
  <div class="railMenu" aria-label="Menu categories"></div>
  <label class="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" placeholder="Search menu" aria-label="Search the menu"></label>
 </div>
+<p class="handoff">Save your picks here. Add them again on <a href="https://www.zomato.com/bangalore/art-of-indulgence-kengeri-bangalore/order" target="_blank" rel="noopener">Zomato</a> or <a href="https://www.swiggy.com/city/bangalore/art-of-indulgence-kengeri-rest496935" target="_blank" rel="noopener">Swiggy</a> for delivery.</p>
 <div class="results"></div>
 <p class="empty" hidden>No dishes found. <button id="reset">Show all dishes</button></p>
 </main>
@@ -48,9 +49,13 @@
  <div class="street">
   <div class="invitation">
    <div class="eyeline">Bengaluru, India</div>
-   <h2>Meet us in<br><i>Kengeri.</i></h2>
-   <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Art+Of+Indulgence+Cafe+Kengeri+Bengaluru" rel="noopener" target="_blank">Get directions <svg><use href="#arrow"/></svg></a>
+   <h2>Meet us in<br><i>Kambipura.</i></h2>
+   <p class="address">Hotel Grand Palais<br>1001/1009, Kengeri Hobli<br>Kambipura, Bengaluru 560074</p>
+   <a class="map" href="https://maps.app.goo.gl/sU6mR7VoZjyrYY5B6?g_st=iw" rel="noopener" target="_blank">Get directions <svg><use href="#arrow"/></svg></a>
   </div>
+  <div class="mapPanel"><iframe title="Art of Indulgence at Hotel Grand Palais, Kambipura on Google Maps" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?cid=8386795175817104097&amp;output=embed"></iframe></div>
+ </div>
+ <div class="facadeRow">
   <svg class="storefront" viewBox="0 0 600 355" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <defs>
    <g id="pot"><path d="M-21 -50H21L15 0H-15Z" fill="var(--ivy)"/><path d="M-19 -39H19M-14 -32L-11 -6M-5 -32L-4 -6M5 -32L4 -6M14 -32L11 -6"/>
@@ -99,7 +104,6 @@
   <button id="home" aria-label="Back to top">↑</button>
  </div>
 </footer>
-<button id="review" hidden><span></span><strong>View cart →</strong></button>
 <dialog id="dish" aria-labelledby="dishTitle">
  <button class="close" aria-label="Close item">×</button>
  <div id="details"></div>

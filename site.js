@@ -42,7 +42,7 @@ function preview(item){
  lastPick=item;
  const alt=$('.alternate');
  altTween?.kill();
- for(const [n,b] of $$('#picks button').entries())b.setAttribute('aria-pressed',dishes[n]===item);
+ for(const [n,b] of $$('#picks a').entries())b.classList.toggle('chosen',dishes[n]===item);
  if(item===active()){
   alt.replaceChildren();return;
  }
@@ -51,10 +51,10 @@ function preview(item){
  if(!still)altTween=gsap.fromTo(image,{clipPath:'inset(100% 0 0)',scale:1.12},{clipPath:'inset(0% 0 0)',scale:1,duration:.56,ease:'power3.out'});
 }
 for(const item of dishes){
- const b=document.createElement('button'),cost=document.createElement('span');
- b.textContent=nameOf(item);cost.textContent=money(item);b.append(cost);
+ const b=document.createElement('a'),cost=document.createElement('span');
+ b.textContent=nameOf(item);cost.textContent=money(item)+' ↗';b.append(cost);
  b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')preview(item)});
- b.onclick=b.onfocus=()=>preview(item);
+ b.href='menu.html?item='+item.id;b.onfocus=()=>preview(item);
  $('#picks').append(b);
 }
 function label(){
@@ -109,8 +109,8 @@ function paint(p){
  if(progress<.01&&p>=.01)lean();
  progress=p;
  const {w,h,width,aspect,x,y,tw,th,sx,sy,angle}=geometry;
- const enter=step(p,0,.43),iris=step(p,.14,.405),arch=still?1:step(p,.47,.94);
- const release=step(p,.70,.94),exit=step(p,.02,.28);
+ const enter=step(p,0,.43),iris=step(p,.14,.405),arch=still?1:step(p,.45,.78);
+ const release=step(p,.78,.89),exit=step(p,.02,.28);
  scrollAmount=still?1:Math.min(1,p*2.6);
  if(p>.17&&swap?.isActive())swap.progress(1);
  if(p<.75&&lastPick!==active())preview(active());
@@ -125,7 +125,7 @@ function paint(p){
  controls.style.opacity=1-step(p,0,.16);
  controls.inert=!still&&p>.12;
  selection.style.opacity=still?1:arch;
- selection.inert=!still&&p<.78;
+ selection.inert=!still&&(p<.86||$('#oven').getBoundingClientRect().top< -h*.08);
  tasting.style.transform=`translate3d(0,${still?0:50*(1-release)}px,0)`;
  tasting.style.opacity=still?1:release;
  const pw=mix(size,tw,arch),ph=mix(size/aspect,th,arch);
@@ -149,7 +149,7 @@ const plates=desserts.map((item,i)=>{
  const plate=document.createElement('button'),img=new Image();
  plate.type='button';
  plate.setAttribute('aria-label','Show '+nameOf(item));
- plate.onclick=()=>{if(i!==flavour)serve((i-flavour+4)%3-1)};
+ plate.onclick=()=>{if(i===flavour)location.assign($('#flavourLink').href);else serve((i-flavour+4)%3-1)};
  img.src=item.photo;img.alt=nameOf(item);
  plate.className=['whole','pistachio','tub'][i];
  plate.append(img);$('.plates').append(plate);return plate;
@@ -175,6 +175,7 @@ function serve(delta=0){
   gsap.killTweensOf(plate);
   plate.style.zIndex=side?'0':'1';
   plate.setAttribute('aria-pressed',side===0);
+  plate.setAttribute('aria-label',(side?'Show ':'Order ')+nameOf(desserts[i]));
   if(!delta||still)gsap.set(plate,to);
   else{
    if(wrapped)gsap.set(plate,{x:x*1.6,rotation:side*70,opacity:0});
@@ -223,6 +224,11 @@ function setup(){
  $('#oven').inert=!still;
  if(still)return;
  const drive={value:0};
+ gsap.timeline({scrollTrigger:{trigger:'#kitchen',start:'top bottom',end:'top 6%',scrub:.32}})
+  .from('.dinner',{rotation:-86,xPercent:52,scale:.72,duration:1},0)
+  .from('.linen',{xPercent:84,rotation:22,duration:1},0)
+  .from('.courseIntro,.courseList',{xPercent:-20,stagger:.1,duration:.77},0);
+ gsap.to('.dinner',{yPercent:-7,ease:'none',scrollTrigger:{trigger:'#kitchen',start:'top top',end:'bottom top',scrub:.35}});
  gsap.to(drive,{value:1,ease:'none',onUpdate:()=>{paint(drive.value);headerTone()},scrollTrigger:{
   trigger:'#reel',start:'top top',end:()=>'+='+2*$('.viewport').offsetHeight,scrub:.22,invalidateOnRefresh:true,onRefresh:()=>{measure();paint(drive.value)}
  }});
@@ -234,12 +240,13 @@ function setup(){
   onUpdate:self=>{
     const beat=self.progress>.76?2:self.progress>.5?1:0;
     if(beat!==lastBeat){lastBeat=beat;if(flavour!==beat)serve((beat-flavour+4)%3-1)}
-    oven.inert=self.progress<.16;
+    oven.inert=self.progress<.26;
+    selection.inert=self.progress>.025||progress<.86;
   }
  }});
- timeline.fromTo(tray,{clipPath:'circle(0% at 72% 53%)'},{clipPath:'circle(120% at 50% 50%)',duration:.31},0)
- .fromTo('.tasting>*',{xPercent:0,opacity:1},{xPercent:-90,opacity:0,stagger:.017,duration:.14},0)
- .fromTo('.tabletop img.original',{scale:1},{scale:1.42,duration:.28},0)
+ timeline.fromTo(tray,{clipPath:'circle(0% at 72% 53%)'},{clipPath:'circle(120% at 50% 50%)',duration:.25},.055)
+ .fromTo('.tasting>*',{y:0,opacity:1},{y:-25,opacity:0,duration:.055},0)
+ .fromTo('.tabletop',{opacity:1},{opacity:0,duration:.065},0)
  .fromTo('.plates',{scale:2.65,rotation:-67,yPercent:20},{scale:1,rotation:4,yPercent:0,duration:.32},0)
  .fromTo('.tray h2',{scale:.58},{scale:1,duration:.2},.1)
  .fromTo('.serving',{opacity:0,y:56},{opacity:1,y:0,duration:.08},.21)
@@ -247,7 +254,7 @@ function setup(){
  .to('.plates',{rotation:6,scale:.97,duration:.22},.52)
  .to('.plates',{rotation:-4,scale:1.05,duration:.26},.74)
  .to('.orbit',{rotation:260,scale:1.17,duration:1},0);
- gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#visit',start:'top bottom',end:'top top',scrub:.25}})
+ gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#kitchen',start:'top bottom',end:'top top',scrub:.25}})
   .fromTo('.tray',{borderRadius:'0 0 0% 0%'},{borderRadius:'0 0 48% 48%',duration:1},0)
   .fromTo('.plates img',{rotation:0},{rotation:69,yPercent:28,duration:.84},0);
  });
@@ -257,7 +264,8 @@ function home(){window.scrollTo(0,0);startIntro()}
 $('.brand').onclick=$('#home').onclick=home;
 motion.onclick=()=>{
  endIntro();swap?.progress(1);
- const anchors=[$('#visit'),$('#oven'),selection];
+ flip?.progress(1);
+ const anchors=[$('#visit'),$('#kitchen'),$('#oven'),selection];
  const anchor=anchors.find(el=>el.getBoundingClientRect().top<innerHeight*.42&&(el!==selection||still||progress>.57));
  let offset=anchor?.getBoundingClientRect().top||0;
  if(anchor===$('#oven'))offset=still?-innerHeight*(1.2+flavour*.75):0;
@@ -273,4 +281,44 @@ addEventListener('scroll',headerTone,{passive:true});
 addEventListener('resize',()=>{measure();paint(progress);serve();headerTone()});
 history.scrollRestoration='manual';
 gsap.registerPlugin(ScrollTrigger);
+
+
+
+const specials=[
+ [1324145040,1324145038,1324145039,1324145042],
+ [1324224613,1324185943,1324188686,1324224612],
+ [1324197484,1324195154,1324145436,1324196165]
+];
+const courses=$$('.courses button'),artwork=$$('.dinner img');
+let course=0,flip;
+function setCourse(n,animate=true){
+ flip?.progress(1);
+ const old=course;
+ course=(n+courses.length)%courses.length;
+ const plate=artwork[course],list=$('.courseList'),heading=$('#courseTitle');
+ $('#kitchen').dataset.course=course;
+ heading.textContent=courses[course].textContent;
+ courses.forEach((b,i)=>b.setAttribute('aria-pressed',i===course));
+ list.replaceChildren(...specials[course].map(id=>{
+  const item=get(id),a=document.createElement('a'),price=document.createElement('span');
+  a.href='menu.html?item='+item.id;
+  a.textContent=nameOf(item);price.textContent=money(item)+' ↗';a.append(price);return a;
+ }));
+ plate.hidden=false;
+ if(!animate||still||old===course){artwork.forEach((p,i)=>p.hidden=i!==course);return}
+ const dir=(old+1)%3===course?1:-1;
+ flip=gsap.timeline({onComplete:()=>{artwork[old].hidden=true;gsap.set(artwork,{clearProps:'transform,opacity'})}});
+ flip.to(artwork[old],{xPercent:-16*dir,rotation:-55*dir,scale:.76,opacity:0,duration:.33,ease:'power2.in'},0)
+  .fromTo(plate,{rotation:100*dir,xPercent:53*dir,scale:.71,opacity:0},{rotation:0,xPercent:0,opacity:1,scale:1,duration:.78,ease:'power3.out'},.16)
+  .fromTo(heading,{clipPath:'inset(100% 0 0)',y:25},{clipPath:'inset(0% 0 0)',y:0,duration:.48,ease:'power3.out'},.04)
+  .from(list.children,{opacity:0,y:13,stagger:.045,duration:.36},.12);
+}
+courses.forEach((b,i)=>b.onclick=()=>{if(i!==course)setCourse(i)});
+$('.courses').onkeydown=e=>{
+ if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ e.preventDefault();e.stopPropagation();setCourse(course+(e.key==='ArrowRight'?1:-1));courses[course].focus();
+};
+swipe($('.dinner'),delta=>setCourse(course+delta));
+setCourse(0,false);
+
 label();setup();startIntro();

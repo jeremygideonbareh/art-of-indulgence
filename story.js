@@ -41,11 +41,13 @@
      const tl=gsap.timeline({scrollTrigger:scrub(section,'top 96%','top 12%')});
      tl.from(section.querySelectorAll('.prose>*'),{y:70,stagger:.1,opacity:.15},0)
        .from(section.querySelectorAll('.photo'),{rotation:i=>i?24:-23,yPercent:33,xPercent:i=>i?25:-12,scale:.77,stagger:.12},0);
-     gsap.fromTo(section.querySelectorAll('.crop img'),{scale:1.11},{scale:1,ease:'none',scrollTrigger:scrub(section,'top bottom','bottom top')});
+     gsap.fromTo(section.querySelectorAll('.crop img'),{scale:section.matches(".coffeeStory")?1.48:1.11},{scale:section.matches(".coffeeStory")?1.28:1,ease:'none',scrollTrigger:scrub(section,'top bottom','bottom top')});
     });
    }
    gsap.timeline({scrollTrigger:scrub('.house','top bottom','clamp(center 61%)')})
     .from('.invitation>*',{y:80,opacity:.25,stagger:.065},0)
+    .from('.mapPanel',{y:64,scale:.91},0);
+   gsap.timeline({scrollTrigger:scrub('.facadeRow','clamp(top bottom)','clamp(center 80%)')})
     .from('.facade',{y:58,scale:.8,transformOrigin:'50% 100%'},0)
     .from('.cafeTable',{x:-98,opacity:0},.16);
    gsap.from('.houseLinks>*',{y:40,opacity:.1,stagger:.08,scrollTrigger:scrub('.houseLinks','clamp(top bottom)','clamp(bottom 96%)')});

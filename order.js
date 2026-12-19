@@ -25,7 +25,7 @@ function button(cls,label,action){
 function photo(i){
  const image=new Image();image.alt='';image.loading='lazy';image.src=i.photo;return image;
 }
-const basket=$('#basket'),details=$('#details'),dish=$('#dish'),review=$('#review'),search=$('#query');
+const basket=$('#basket'),details=$('#details'),dish=$('#dish'),search=$('#query');
 const storage='aoi-cart-v1';
 let cart=[];
 const groupsOf=i=>i.groups||[];
@@ -45,8 +45,7 @@ function sync(save=true){
  if(save)try{localStorage.setItem(storage,JSON.stringify(cart))}catch{}
  const count=cart.reduce((sum,l)=>sum+l.qty,0);
  $('#count').textContent=count;
- review.hidden=!count;
- $('#review span').textContent=count+(count===1?' item':' items')+' · '+money(subtotal());
+ $('#cartSum').textContent=count?money(subtotal()):'';
  for(const b of $$('.quick')){
   const n=cart.reduce((sum,l)=>sum+(l.id===b.dataset.id?l.qty:0),0);
   b.textContent=n?n+' in cart':'Add +';
@@ -124,17 +123,21 @@ function renderCart(){
   const extra=[sizeOf(item),...selected(line).map(o=>o.label)].filter(Boolean).join(', ');
   if(extra)text.append(el('p','',extra));
   row.append(text,el('b','',money(price(line))),step(line.qty,0,n=>{
+    const plus=n>line.qty;
     if(n)line.qty=n;else cart.splice(index,1);
     sync();
+    const controls=$$('#lines .step')[Math.min(index,cart.length-1)];
+    if(!controls)$('#lines button').focus();
+    else (controls.querySelector(plus?'button:last-child:enabled':'button:first-child')||controls.firstChild).focus({preventScroll:true});
    }),button('edit','Edit',()=>configure(item,index)));
   lines.append(row);
  });
  $('.total b').textContent=money(subtotal());
 }
 function openCart(){renderCart();show(basket)}
-review.onclick=$('.bag').onclick=openCart;
+$('.bag').onclick=openCart;
 $('#copy').onclick=async()=>{
- const text=['Art of Indulgence · Kengeri',...cart.map(l=>l.qty+' × '+[all.get(l.id).name,...selected(l).map(o=>o.label)].join(' · ')+' — '+money(price(l))),'Café subtotal '+money(subtotal())].join('\n');
+ const text=['Art of Indulgence · Kambipura',...cart.map(l=>l.qty+' × '+[all.get(l.id).name,...selected(l).map(o=>o.label)].join(' · ')+' — '+money(price(l))),'Café subtotal '+money(subtotal())].join('\n');
  try{await navigator.clipboard.writeText(text);$('#copy').textContent='Copied'}
  catch{let t=el('textarea');t.value=text;t.readOnly=true;$('#copy').after(t);t.select();t.onblur=()=>t.remove()}
 };
@@ -162,6 +165,7 @@ function card(item){
 function draw(){
  observer?.disconnect();results.replaceChildren();
  const query=search.value.trim().toLowerCase().replace(/\bnon[ -]?veg(?:etarian)?\b/g,'nonveg');
+ const exact=[...all.values()].some(i=>title(i).toLowerCase()===query);
  const dietary=query.match(/(?:^|\s)(nonveg|veg(?:etarian)?)(?=\s|$)/);
  const diet= dietary ? (dietary[1]==='nonveg'?'nonveg':'veg') : (query==='egg'?'egg':null);
  const q=(dietary?query.replace(dietary[0],' '):query).trim().split(/\s+/);
@@ -169,10 +173,15 @@ function draw(){
   if(category!=='All'&&category!==label)continue;
   for(const id of ids){
    const section=catalog.find(s=>s.id===id),heading=headings[id]||section.name;
-   const hits=section.items.filter(i=>(!diet||i.diet===diet)&&q.every(word=>[i.name,tag(i),heading,section.name,label].join(' ').toLowerCase().includes(word)));
+   const hits=section.items.filter(i=>exact?title(i).toLowerCase()===query:(!diet||i.diet===diet)&&q.every(word=>[i.name,tag(i),heading,section.name,label].join(' ').toLowerCase().includes(word)));
    if(!hits.length)continue;
    const block=el('section','collection'),h=el('h2','',heading);
    h.append(el('small','',String(hits.length).padStart(2,'0')));block.append(h);
+   if((label==='Breakfast'||label==='Mains')&&!query){
+    const pic=new Image();
+    pic.alt='';pic.className='menuPlate';pic.src='assets/plate-'+(label==='Breakfast'?1:0)+'.svg';
+    h.append(pic);
+   }
    for(const images of [true,false]){
     const items=hits.filter(i=>!!i.photo===images);if(!items.length)continue;
     const grid=el('div','grid'+(images?'':' rows'));items.forEach(i=>grid.append(card(i)));block.append(grid);
@@ -189,7 +198,7 @@ function draw(){
    for(const entry of entries)if(entry.isIntersecting){
     const node=entry.target;observer.unobserve(node);
     gsap.fromTo(node,{y:node.matches('h2')?28:40,opacity:0},{y:0,opacity:1,delay:Math.min(k++*.045,.18),duration:.63,ease:'power3.out',clearProps:'transform,opacity'});
-    const pic=node.querySelector('img');if(pic)gsap.fromTo(pic,{scale:1.16},{scale:1,duration:1.05,ease:'power3.out',clearProps:'transform'});
+    const pic=node.querySelector('img');if(pic?.classList.contains('menuPlate'))gsap.fromTo(pic,{rotation:-65},{rotation:0,duration:.88,ease:'power3.out'});else if(pic)gsap.fromTo(pic,{scale:1.16},{scale:1,duration:1.05,ease:'power3.out',clearProps:'transform'});
    }
   },{rootMargin:'0px 0px 32px'});
   $$('.collection h2,article').forEach(n=>observer.observe(n));

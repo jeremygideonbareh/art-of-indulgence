@@ -90,10 +90,10 @@ header:before,header{transition:opacity .25s,color .2s}
 .target{height:min(74svh,51vw);width:100%}
 .tasting h2{font-size:min(10.2vw,18svh);margin:0 0 4svh -.04em}
 #picks{border-bottom:1px solid #4a231836}
-#picks button{width:100%;text-align:left;display:flex;align-items:center;min-height:44px;justify-content:space-between;padding:clamp(10px,2svh,24px) 0;border-top:1px solid #4a231836;font-size:clamp(16px,1.6vw,30px);line-height:1.2;gap:12px;transition:padding .32s}
-#picks button[aria-pressed=true]{padding-left:1em;font-weight:680;position:relative}
-#picks button[aria-pressed=true]:before{content:'';background:currentColor;width:.4em;height:.4em;border-radius:50%;position:absolute;left:0}
-#picks button span{font-size:.85em;font-weight:500}
+#picks a{width:100%;text-align:left;display:flex;align-items:center;min-height:44px;justify-content:space-between;padding:clamp(10px,2svh,24px) 0;border-top:1px solid #4a231836;font-size:clamp(16px,1.6vw,30px);line-height:1.2;gap:12px;transition:padding .32s}
+#picks a.chosen{padding-left:1em;font-weight:680;position:relative}
+#picks a.chosen:before{content:'';background:currentColor;width:.4em;height:.4em;border-radius:50%;position:absolute;left:0}
+#picks a span{font-size:.85em;font-weight:500}
 .full{display:inline-flex;align-items:center;gap:24px;min-height:44px;border-bottom:1px solid;margin-top:3svh;font-weight:600}
 .full svg{transition:transform .3s}
 .full:hover svg{transform:translateX(5px)}
@@ -126,7 +126,7 @@ header:before,header{transition:opacity .25s,color .2s}
  .selection{padding:calc(66px + 3svh) 7vw 4svh;display:flex;flex-direction:column-reverse;justify-content:center;gap:3svh}
  .tasting{width:100%}.tasting h2{font-size:min(14vw,7.5svh);margin-bottom:1.8svh}
  .target{width:min(100%,51svh);height:min(35svh,82vw);min-height:70px;flex-shrink:1}
- #picks button{font-size:clamp(15px,2.2svh,23px);padding:1.32svh 0}
+ #picks a{font-size:clamp(15px,2.2svh,23px);padding:1.32svh 0}
  .full{margin-top:1.2svh;font-size:15px}
  .tray h2{top:19%;font-size:22.4vw}.plates{inset:29% 0 20%}.plates>button{width:min(86vw,49svh)}
  .serving{bottom:13svh;gap:2vw;width:88vw;justify-content:space-between}.serving div{min-width:0}.serving button{width:44px;height:44px}
@@ -139,7 +139,7 @@ header:before,header{transition:opacity .25s,color .2s}
 @media(orientation:landscape) and (max-height:580px){
  .controls{bottom:8px}.selection{padding:62px 6vw 10px}.poster .kicker{display:none}
  .tasting h2{font-size:11svh;margin-bottom:2svh}
- #picks button{min-height:35px;padding:1svh 0;font-size:14px}
+ #picks a{min-height:35px;padding:1svh 0;font-size:14px}
  .full{margin-top:0;font-size:14px}
  .poster{top:16%}.stage{top:62%;width:58svh}
  .poster h1{font-size:min(28vw,46svh)}
@@ -192,3 +192,56 @@ header.solid:before{background:linear-gradient(var(--paper) 80%,transparent)}
 #reel .viewport{background:var(--ground)}
 .selection{overflow:hidden}
 .tray{isolation:isolate}
+
+
+.jump{margin-right:2em}
+.keyJump{position:fixed;left:-1000px;top:88px}
+.keyJump:focus{left:5vw;background:var(--paper);color:var(--coffee);padding:12px}
+#picks span{white-space:nowrap}
+#oven .tray h2{top:12%;font-size:min(21vw,25svh)}
+#oven .plates{inset:35% 0 15%}
+#oven .plates>button{width:min(42vw,55svh)}
+#oven .plates>button[aria-pressed=true]{cursor:pointer}
+.tray:after{position:absolute;inset:75% 0 0;background:linear-gradient(transparent,var(--trayTone) 35%);content:'';pointer-events:none}
+.tray{--trayTone:#39180f}.tray[data-index="1"]{--trayTone:#38472c}.tray[data-index="2"]{--trayTone:#60272a}
+.serving{z-index:2}
+#kitchen{position:relative;isolation:isolate;display:grid;align-content:center;grid-template-columns:45% 52%;column-gap:5%;padding:clamp(102px,9vw,165px) 6vw;overflow:clip;background:#efd7ba;color:#502317;transition:background .7s,color .6s}
+#kitchen[data-course="1"]{background:#eee0b0;color:#4b3418}
+#kitchen[data-course="2"]{background:#d2dcc4;color:#233b2c}
+.courseIntro{align-self:end;min-width:0}
+#courseTitle{font-size:12vw;line-height:1.14;margin:6px 0 12px -.045em;letter-spacing:-.035em}
+[data-course="1"] #courseTitle{font-size:8.25vw;padding-block:2.14vw}
+.courses{display:flex;gap:2em;margin-bottom:1.8vw}
+.courses button{font:600 clamp(15px,1.2vw,22px) DM;min-height:44px;position:relative}
+.courses button:after{content:"";position:absolute;bottom:4px;left:0;width:100%;height:2px;background:currentColor;scale:0 1;transition:scale .4s}
+.courses button[aria-pressed=true]:after,.courses button:hover:after{scale:1 1}
+.courseList{align-self:start}
+.courseList a{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px;border-top:1px solid #57321a55;font:550 clamp(18px,1.65vw,32px)/1.17 DM;letter-spacing:-.025em;padding:1.36vw 0;transition:padding .3s}
+.courseList a:hover{padding-left:.55em}
+.courseList span{font-size:.79em;white-space:nowrap}
+.dinner{grid-column:2;grid-row:1/3;align-self:center;position:relative;aspect-ratio:1;touch-action:pan-y;user-select:none;filter:drop-shadow(9px 24px 16px #391d0c48)}
+.dinner img{position:absolute;inset:0;width:100%;height:100%}
+.linen{position:absolute;inset:-30% -15% -30% 67%;rotate:14deg;z-index:-1;background-color:#ffefd4;--check:#9b372a66;background-image:linear-gradient(90deg,var(--check) 50%,transparent 50%),linear-gradient(var(--check) 50%,transparent 50%);background-size:4.7vw 4.7vw;box-shadow:-4px 0 15px #471f1222}
+[data-course="1"] .linen{--check:#c8832d70}
+[data-course="2"] .linen{--check:#41655160}
+@media(max-aspect-ratio:9/10),(max-width:700px){
+ #kitchen{display:flex;flex-direction:column;padding:92px 6vw 58px}
+ .courseIntro{align-self:stretch;text-align:center}
+ .courses{justify-content:center;gap:7vw}
+ #courseTitle{font-size:22vw;margin:4px 0}
+ [data-course="1"] #courseTitle{font-size:16vw;padding-block:3.42vw}
+ .dinner{width:min(72vw,42svh);margin:4vw auto 6vw}
+ .linen{inset:auto -25%;top:calc(92px + 36vw + 62px);height:min(47vw,26svh);rotate:-9deg;background-size:7vw 7vw}
+ .courseList{width:100%}
+ .courseList a{font-size:clamp(16px,4.6vw,22px);padding:13px 0}
+ #oven .tray h2{top:16%;font-size:min(21vw,15svh)}
+ #oven .plates{inset:31% 0 19%}
+ #oven .plates>button{width:min(87vw,45svh)}
+ .serving{bottom:9svh}
+}
+@media(orientation:landscape) and (max-height:580px){
+ #oven .tray h2{top:17%}
+ #oven .plates>button{width:48svh}
+ .serving{bottom:2svh}
+}
+.dinner img[hidden]{display:none!important}
