@@ -161,12 +161,15 @@ function card(item){
 }
 function draw(){
  observer?.disconnect();results.replaceChildren();
- const q=search.value.trim().toLowerCase().split(/\s+/);
+ const query=search.value.trim().toLowerCase().replace(/\bnon[ -]?veg(?:etarian)?\b/g,'nonveg');
+ const dietary=query.match(/(?:^|\s)(nonveg|veg(?:etarian)?)(?=\s|$)/);
+ const diet= dietary ? (dietary[1]==='nonveg'?'nonveg':'veg') : (query==='egg'?'egg':null);
+ const q=(dietary?query.replace(dietary[0],' '):query).trim().split(/\s+/);
  for(const [label,ids] of groups){
   if(category!=='All'&&category!==label)continue;
   for(const id of ids){
    const section=catalog.find(s=>s.id===id),heading=headings[id]||section.name;
-   const hits=section.items.filter(i=>q.every(word=>[i.name,tag(i),heading,section.name,label].join(' ').toLowerCase().includes(word)));
+   const hits=section.items.filter(i=>(!diet||i.diet===diet)&&q.every(word=>[i.name,tag(i),heading,section.name,label].join(' ').toLowerCase().includes(word)));
    if(!hits.length)continue;
    const block=el('section','collection'),h=el('h2','',heading);
    h.append(el('small','',String(hits.length).padStart(2,'0')));block.append(h);
