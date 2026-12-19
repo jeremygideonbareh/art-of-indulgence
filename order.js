@@ -1,4 +1,4 @@
-﻿const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const root=document.documentElement;
 let still=root.classList.contains('still');
 const all=new Map(catalog.flatMap(s=>s.items.map(i=>[i.id,i])));
@@ -206,7 +206,6 @@ function change(name){
 }
 for(const label of ['All',...groups.map(g=>g[0])])rail.append(button('',label,()=>change(label)));
 $('#reset').onclick=()=>change('All');
-$('#top').onclick=()=>scrollTo({top:0,behavior:still?'instant':'smooth'});
 search.oninput=()=>{category='All';rail.scrollLeft=0;draw();scrollTo(0,$('.mast').offsetHeight-$('header').offsetHeight)};
 let animations;
 function motion(){
@@ -219,7 +218,6 @@ function motion(){
   .to('#arrangement',{rotation:32,scale:1.32,yPercent:23},0);
   gsap.to('.cake',{rotation:14,yPercent:4,duration:3,repeat:-1,yoyo:true,ease:'sine.inOut'});
   gsap.to('.cup',{rotation:-10,yPercent:-5,duration:2.3,repeat:-1,yoyo:true,ease:'sine.inOut'});
-  gsap.fromTo('.end a',{scale:.7,xPercent:12},{scale:1,xPercent:0,scrollTrigger:{trigger:'.end',start:'top bottom',end:'bottom bottom',scrub:.3}});
  });
 }
 gsap.registerPlugin(ScrollTrigger);
@@ -239,4 +237,3 @@ else if(!still){
   .from('.mast>div',{y:80,opacity:0,stagger:.08,duration:.8,ease:'power4.out'},.34);
  for(const type of ['keydown','pointerdown','wheel'])addEventListener(type,()=>intro.progress(1),{once:true,passive:true});
 }
-

@@ -1,4 +1,4 @@
-﻿@font-face{font-family:Caslon;src:url(assets/libre-caslon-text-latin-400-normal.woff2)}@font-face{font-family:Caslon;src:url(assets/libre-caslon-text-latin-400-italic.woff2);font-style:italic}@font-face{font-family:DM;src:url(assets/dm-sans-latin-wght-normal.woff2);font-weight:100 900}@font-face{font-family:Bric;src:url(assets/bricolage-grotesque-latin-standard-normal.woff2);font-weight:100 900}
+@font-face{font-family:Caslon;src:url(assets/libre-caslon-text-latin-400-normal.woff2)}@font-face{font-family:Caslon;src:url(assets/libre-caslon-text-latin-400-italic.woff2);font-style:italic}@font-face{font-family:DM;src:url(assets/dm-sans-latin-wght-normal.woff2);font-weight:100 900}@font-face{font-family:Bric;src:url(assets/bricolage-grotesque-latin-standard-normal.woff2);font-weight:100 900}
 *{box-sizing:border-box}html,body{margin:0;background:#260e0a;font:16px DM,sans-serif;color:var(--ink)}:root{--ink:#fff1dd;--ground:#32160e;--edge:5.2vw;--space:clamp(18px,3.6vh,40px);--pill:#ffeed9;--type:#2b1711}
 [data-scene=c]{--ink:#303527;--ground:#d6d9c3;--pill:#303527;--type:#faf4eb}
 [data-scene=c][data-dish=dessert]{--ink:#492619;--ground:#ead1b8;--pill:#492619}
@@ -94,8 +94,8 @@ header:before,header{transition:opacity .25s,color .2s}
 #picks button[aria-pressed=true]{padding-left:1em;font-weight:680;position:relative}
 #picks button[aria-pressed=true]:before{content:'';background:currentColor;width:.4em;height:.4em;border-radius:50%;position:absolute;left:0}
 #picks button span{font-size:.85em;font-weight:500}
-.full,.welcome a{display:inline-flex;align-items:center;gap:24px;min-height:44px;border-bottom:1px solid;margin-top:3svh;font-weight:600}
-.full svg,.welcome svg{transition:transform .3s}
+.full{display:inline-flex;align-items:center;gap:24px;min-height:44px;border-bottom:1px solid;margin-top:3svh;font-weight:600}
+.full svg{transition:transform .3s}
 .full:hover svg{transform:translateX(5px)}
 .tabletop{position:absolute;pointer-events:none;overflow:hidden;top:0;left:0;visibility:hidden}
 .tabletop img,.alternate{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -116,21 +116,6 @@ header:before,header{transition:opacity .25s,color .2s}
 .serving button{border-radius:50%;border:1px solid #fff6e488;display:grid;place-items:center;width:48px;height:48px;transition:background .25s,color .25s}
 .serving button:hover{background:var(--paper);color:var(--coffee)}
 #prev svg{transform:rotate(180deg)}
-#visit{min-height:max(85svh,48vw);display:flex;align-items:center;justify-content:space-evenly;overflow:clip;position:relative;background:var(--paper);color:var(--coffee);padding:13svh 0 9svh}
-.prints{width:46vw;position:relative;display:grid;place-items:center}
-.prints img{grid-area:1/1;width:23vw;height:29vw;object-fit:cover;border-radius:4px;box-shadow:0 12px 32px #4519002b}
-.prints img:nth-child(2){z-index:1}
-@media(hover:hover) and (pointer:fine){
- .prints img{transition:translate .5s ease,scale .5s ease}
- .prints img:hover{translate:0 -5%;scale:1.06;z-index:2}
-}
-.welcome h2{font-size:9vw}.welcome i{font:italic .9em Caslon;letter-spacing:-.085em}.welcome svg{rotate:-42deg}.welcome a:hover svg{transform:translateX(4px)}
-footer{background:#d6d9c3;color:#303527;padding:6vw var(--edge) 4vw;overflow:hidden}
-footer>svg{width:100%;height:auto}
-.bottom{display:flex;align-items:center;gap:4vw;padding-bottom:5vw}
-.bottom span{font:italic clamp(20px,3vw,48px) Caslon;margin-right:auto}
-.bottom a,.bottom button{font-size:15px;font-weight:550;display:flex;align-items:center;min-height:44px}
-.bottom a:hover,.bottom button:hover{text-decoration:underline}
 .still #reel{height:auto}.still .viewport{height:auto;position:static}
 .still #c{position:relative;height:100svh}
 .still .selection{position:relative;opacity:1;min-height:90svh}
@@ -145,12 +130,6 @@ footer>svg{width:100%;height:auto}
  .full{margin-top:1.2svh;font-size:15px}
  .tray h2{top:19%;font-size:22.4vw}.plates{inset:29% 0 20%}.plates>button{width:min(86vw,49svh)}
  .serving{bottom:13svh;gap:2vw;width:88vw;justify-content:space-between}.serving div{min-width:0}.serving button{width:44px;height:44px}
- #visit{flex-direction:column;padding:13svh 0 9svh;gap:10vw}
- .prints{width:100%;height:60vw}.prints img{width:43vw;height:55vw}
- .welcome{text-align:center}.welcome h2{font-size:18vw}
- .bottom{display:grid;grid-template-columns:1fr auto;gap:0;margin:0 auto}.bottom span{grid-column:1/-1;font-size:7vw}
- .bottom a,.bottom button{font-size:14px}
- footer{padding-block:10vw}
  dialog{padding:18px}
 }
 @media(max-height:740px) and (orientation:portrait){

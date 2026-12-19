@@ -1,4 +1,4 @@
-﻿const root=document.documentElement, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const data=root.dataset, curtain=$('.curtain'), motion=$('#motion');
 
 let intro,reveal,context,swap,still=root.classList.contains('still'),scrollAmount=0;
@@ -219,11 +219,9 @@ function setup(){
  context?.revert();motion.setAttribute('aria-pressed',!still);motion.title=still?'Enable motion':'Turn motion off';
  measure();serve();paint(0);
  context=gsap.context(()=>{
- const fan=$$('.prints img');
+
  $('#oven').inert=!still;
- if(still){
-  gsap.set(fan,{xPercent:i=>(i-1)*49,rotation:i=>(i-1)*11});return;
- }
+ if(still)return;
  const drive={value:0};
  gsap.to(drive,{value:1,ease:'none',onUpdate:()=>{paint(drive.value);headerTone()},scrollTrigger:{
   trigger:'#reel',start:'top top',end:()=>'+='+2*$('.viewport').offsetHeight,scrub:.22,invalidateOnRefresh:true,onRefresh:()=>{measure();paint(drive.value)}
@@ -251,12 +249,7 @@ function setup(){
  .to('.orbit',{rotation:260,scale:1.17,duration:1},0);
  gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#visit',start:'top bottom',end:'top top',scrub:.25}})
   .fromTo('.tray',{borderRadius:'0 0 0% 0%'},{borderRadius:'0 0 48% 48%',duration:1},0)
-  .fromTo('.prints',{scale:.45,rotation:-28},{scale:1,rotation:0,duration:.9},0)
   .fromTo('.plates img',{rotation:0},{rotation:69,yPercent:28,duration:.84},0);
- gsap.fromTo(fan,{xPercent:0,rotation:0,yPercent:50},{xPercent:i=>(i-1)*52,rotation:i=>(i-1)*12,yPercent:i=>i===1?-4:4,stagger:.06,
-  scrollTrigger:{trigger:'#visit',start:'top 95%',end:'center 55%',scrub:.38}});
- gsap.from('.welcome',{yPercent:42,opacity:.1,scrollTrigger:{trigger:'.welcome',start:'top bottom',end:'center 72%',scrub:.2}});
- gsap.from('footer>svg',{yPercent:36,scale:.76,rotation:-6,scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:.22}});
  });
  ScrollTrigger.refresh();headerTone();
 }
@@ -281,6 +274,3 @@ addEventListener('resize',()=>{measure();paint(progress);serve();headerTone()});
 history.scrollRestoration='manual';
 gsap.registerPlugin(ScrollTrigger);
 label();setup();startIntro();
-
-
-
