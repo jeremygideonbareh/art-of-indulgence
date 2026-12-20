@@ -20,7 +20,7 @@
   });
   new ResizeObserver(sync).observe(film);sync();
  }
- if(!film)$('#home').onclick=()=>scrollTo({top:0,behavior:still()?'instant':'smooth'});
+
  gsap.registerPlugin(ScrollTrigger);
  let scene;
  function setup(){
@@ -29,11 +29,13 @@
   scene=gsap.context(()=>{
    const scrub=(trigger,start='top bottom',end='center 62%')=>({trigger,start,end,scrub:.35,invalidateOnRefresh:true});
    if(film){
-    gsap.timeline({scrollTrigger:scrub('#visit','top bottom','top 8%'),defaults:{ease:'power1.out'}})
-      .from('.diaryHead h2',{xPercent:-24,rotation:-6},0)
-      .from('.diaryHead p',{y:68,opacity:0},.04)
-      .from('.reelFrame',{xPercent:24,yPercent:25,rotation:10,scale:1.15,duration:.85},.02)
-      .from('.shot img',{yPercent:-12,scale:1.3,stagger:.035},.1);
+    const album=gsap.timeline({scrollTrigger:scrub('#visit','top bottom','top 7%'),defaults:{ease:'power2.out'}});
+    album.from('.diaryHead h2',{xPercent:-22,rotation:-5},0)
+      .from('.diaryHead i',{yPercent:65,rotation:19},.04)
+      .from('.diaryHead p',{y:50,opacity:.15},.05)
+      .from('.shot',{xPercent:i=>i===0?53:i===1?-18:-72,yPercent:i=>i%2?32:20,rotation:i=>i%2?-19:24,scale:.81,stagger:.03,duration:.82},0);
+    gsap.fromTo('.shot:not(.shot11) img',{scale:1.16},{scale:1,ease:'none',scrollTrigger:scrub('#visit','top 75%','bottom 55%')});
+    gsap.to('.diaryHead',{yPercent:-23,ease:'none',scrollTrigger:scrub('#visit','top top','bottom top')});
    }
    if(about){
     gsap.to('.coverPhotos',{yPercent:-22,rotation:7,ease:'none',scrollTrigger:scrub('.cover','top top','bottom top')});
@@ -45,12 +47,14 @@
     });
    }
    gsap.timeline({scrollTrigger:scrub('.house','top bottom','clamp(center 61%)')})
-    .from('.invitation>*',{y:80,opacity:.25,stagger:.065},0)
-    .from('.mapPanel',{y:64,scale:.91},0);
+    .from('.invitation h2,.address',{y:56,opacity:.32,stagger:.065},0)
+    .from('.mapPanel',{y:68,rotation:4,scale:.94},0)
+    .from('.street .invitation h2 i',{opacity:.3},.13);
    gsap.timeline({scrollTrigger:scrub('.facadeRow','clamp(top bottom)','clamp(center 80%)')})
     .from('.facade',{y:58,scale:.8,transformOrigin:'50% 100%'},0)
+    .from('.facade > path',{strokeDasharray:1600,strokeDashoffset:1600,duration:.62,stagger:.04},0)
     .from('.cafeTable',{x:-98,opacity:0},.16);
-   gsap.from('.houseLinks>*',{y:40,opacity:.1,stagger:.08,scrollTrigger:scrub('.houseLinks','clamp(top bottom)','clamp(bottom 96%)')});
+   gsap.from('.visitLinks>*',{y:40,opacity:.1,stagger:.08,scrollTrigger:scrub('.visitLinks','clamp(top bottom)','clamp(bottom 93%)')});
   });
  }
  if(about){

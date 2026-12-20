@@ -7,8 +7,10 @@
 <script>try{if(localStorage.getItem('aoi-motion')==='off')document.documentElement.classList.add('still')}catch{}</script>
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="story.css">
+<link rel="stylesheet" href="table.css">
 </head>
-<body>
+<body class="cafe">
+<noscript><style>#reel{height:100svh}.choices,.down,#motion,.courses,.courseList,.filmControls,#home{display:none}.stage{width:min(80vw,48svh)}.pasta{pointer-events:none}</style></noscript>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <g id="aoi" fill="currentColor" fill-rule="evenodd">
@@ -20,7 +22,7 @@
 <clipPath id="coldcup" clipPathUnits="objectBoundingBox"><path transform="scale(.001165501 .001666667)" d="M259 142 C259 101 337 71 431 71 C526 71 602 101 604 142 Q603 159 584 172 L540 473 C539 509 496 534 434 534 C377 534 332 511 328 475 L279 174 Q259 157 259 142Z"/></clipPath>
 <clipPath id="plate" clipPathUnits="objectBoundingBox"><ellipse cx=".493" cy=".499" rx=".486" ry=".447"/></clipPath>
 <clipPath id="pistachio" clipPathUnits="objectBoundingBox"><path transform="scale(.00357143 .0063291)" d="M40 76Q43 63 58 60L175 22Q195 11 207 32L232 111Q244 151 204 142L53 114Q29 108 40 76Z"/></clipPath>
-<clipPath id="tub" clipPathUnits="objectBoundingBox"><path transform="scale(.00357143 .0042445)" d="M73 102C69 72 103 52 136 52S210 67 206 105L194 160Q191 189 142 192Q92 187 88 163Z"/></clipPath>
+<clipPath id="tub" clipPathUnits="objectBoundingBox"><path transform="scale(.001333333 .001666667)" d="M184 270C184 189 274 133 370 133C469 133 553 190 553 270Q553 289 543 308L513 435C498 486 435 515 372 515C299 515 241 480 227 435L193 313Q184 293 184 270Z"/></clipPath>
 </defs></svg>
 <header><button class="brand" aria-label="Art of Indulgence, replay opening"><svg viewBox="0 0 103 42"><use href="#aoi"/></svg><i>Art Of Indulgence</i></button>
 
@@ -34,44 +36,42 @@
 <div class="viewport">
 <div id="c">
 <div class="poster"><div class="kicker">Kambipura, Bengaluru</div><h1>Coffee</h1></div>
-<div class="stage art">
- <div class="lift"><div class="arrival">
- <div class="object cold"><img src="sources/photos/IT_1243643075-signature-cold-coffee-300-ml.jpg" alt="AOI Signature Cold Coffee"></div>
- <div class="object sweet"><img src="sources/photos/IT_1266579924-choco-chip-brownie.jpg" alt="Choco Chip Brownie"></div>
- </div></div>
-</div>
-<div id="beans" aria-hidden="true"></div>
+
+
 <div class="controls">
 <a class="keyJump" href="#kitchen">Skip to kitchen</a><div class="choices" role="group" aria-label="Featured menu"><button data-show="coffee" aria-pressed="true">Coffee</button><button data-show="dessert" aria-pressed="false">Dessert</button></div>
-<div class="caption" aria-live="polite"><span>Signature Cold Coffee</span></div>
+<a class="caption" href="menu.html?item=IT_1324209601" aria-live="polite"><span>Signature Cold Coffee</span> <svg><use href="#arrow"/></svg></a><a class="down" href="#pair" aria-label="See the coffee pairing"><svg><use href="#arrow"/></svg></a>
 </div>
 </div>
-<div class="selection" inert>
- <div class="tasting">
-  <h2>Menu</h2>
-  <div id="picks" aria-label="Featured dishes"></div>
-  <a class="full jump" href="#kitchen">Kitchen ↓</a>
-  <a class="full" href="menu.html">Full menu <svg><use href="#arrow"/></svg></a>
+
+<section id="pair" aria-labelledby="pair-title">
+ <div class="cloth" aria-hidden="true"></div>
+ <div class="pairText">
+  <div class="eyeline">A café pairing</div>
+  <h2 id="pair-title">Coffee <i>&amp; a</i><br><i>brownie.</i></h2>
+  <div class="pairStill"><img src="sources/photos/IT_1243643075-signature-cold-coffee-300-ml.jpg" alt=""><img src="sources/photos/IT_1266579924-choco-chip-brownie.jpg" alt=""></div>
+  <div id="picks"></div>
+  <div class="pairLinks"><a class="full" href="menu.html">Full menu <svg><use href="#arrow"/></svg></a><a class="full jump" href="#kitchen">Kitchen <svg><use href="#arrow"/></svg></a></div>
  </div>
- <div class="target"></div>
-</div>
-<div class="tabletop" aria-hidden="true">
- <img class="original" src="sources/photos/IT_1243643075-signature-cold-coffee-300-ml.jpg" alt="">
- <div class="alternate"></div>
-</div>
-</div>
 </section>
-<section id="oven" aria-label="Dessert selection">
+<div id="beans" aria-hidden="true"></div><div class="stage art"><div class="lift"><div class="arrival">
+ <div class="cold"><img src="sources/photos/IT_1243643075-signature-cold-coffee-300-ml.jpg" alt="AOI Signature Cold Coffee"></div>
+</div></div></div>
+<section id="oven" aria-label="Café favourites">
  <div class="tray">
  <div class="orbit" aria-hidden="true"><i></i><i></i><i></i></div>
  <h2>Brownies</h2>
- <div class="plates art" role="group" aria-label="Dessert selection"></div>
+ <div class="plates art" role="group" aria-label="Café favourites"></div>
  <div class="serving">
- <button id="prev" aria-label="Previous dessert"><svg><use href="#arrow"/></svg></button>
+ <button id="prev" aria-label="Previous dish"><svg><use href="#arrow"/></svg></button>
  <a id="flavourLink" href="menu.html" aria-live="polite"><span id="flavour"></span><b id="price"></b></a>
- <button id="next" aria-label="Next dessert"><svg><use href="#arrow"/></svg></button>
+ <button id="next" aria-label="Next dish"><svg><use href="#arrow"/></svg></button>
  </div>
- </div>
+ <div class="steps" role="group" aria-label="Choose a dish"></div></div>
+</section>
+
+<div class="brownie art"><img src="sources/photos/IT_1266579924-choco-chip-brownie.jpg" alt="Choco Chip Brownie"></div>
+</div>
 </section>
 <section id="kitchen" aria-label="From the kitchen" data-course="0">
  <div class="linen" aria-hidden="true"></div>
@@ -81,8 +81,8 @@
  <div class="courses" role="group" aria-label="Kitchen categories">
  <button aria-pressed="true">Pasta</button><button aria-pressed="false">Breakfast</button><button aria-pressed="false">Mains</button>
  </div></div>
- <div class="dinner" aria-hidden="true">
- <img src="assets/plate-0.svg" alt="" width="610" height="610">
+ <div class="dinner" role="group" aria-label="Illustrated kitchen plates">
+ <button class="pasta" aria-label="Spin the pasta"><img src="assets/rim.svg" alt=""><img class="noodles" src="assets/noodles.svg" alt=""><img class="basil" src="assets/basil.svg" alt=""></button>
  <img src="assets/plate-1.svg" alt="" width="610" height="610" hidden>
  <img src="assets/plate-2.svg" alt="" width="610" height="610" hidden>
  </div>
@@ -90,11 +90,11 @@
 </section>
 <section id="visit" aria-labelledby="diary-title">
  <div class="diaryHead">
-  <h2 id="diary-title">Café <i>Diaries</i></h2>
-  <p>Before the first coffee, there was a door to hang and a sign to unwrap.</p>
+  <div class="eyeline">From our photo album</div><h2 id="diary-title">Café <i>Diaries</i></h2>
+  <p>Before the first espresso, we hung the door, picked out the lights and unwrapped our sign.</p>
  </div>
  <div class="reelFrame">
-  <div class="film" tabindex="0" role="region" aria-label="Photographs from the café’s Instagram">
+  <div class="film" data-lenis-prevent-horizontal tabindex="0" role="region" aria-label="Photographs from the café’s Instagram">
    <a class="shot shot12" href="https://www.instagram.com/artofindulgence_official/reel/Dg2hr4BIZLh/" target="_blank" rel="noopener" aria-label="The wooden door on Instagram"><span class="crop"><img src="sources/instagram/12.jpg" loading="lazy" alt="Fitting the lock on the café’s wooden door"></span><span class="filmLabel"><small>01</small>The wooden door <svg><use href="#arrow"/></svg></span></a>
    <a class="shot shot10" href="https://www.instagram.com/artofindulgence_official/reel/DhAuyDpo_jw/" target="_blank" rel="noopener" aria-label="Picking the lights on Instagram"><span class="crop"><img src="sources/instagram/10.jpg" loading="lazy" alt="Comparing light fittings on a phone at the café"></span><span class="filmLabel"><small>02</small>Picking the lights <svg><use href="#arrow"/></svg></span></a>
    <a class="shot shot13" href="https://www.instagram.com/artofindulgence_official/reel/DgzyegSoTir/" target="_blank" rel="noopener" aria-label="Unwrapping the sign on Instagram"><span class="crop"><img src="sources/instagram/13.jpg" loading="lazy" alt="Unwrapping the new café sign beside the counter"></span><span class="filmLabel"><small>03</small>Unwrapping the sign <svg><use href="#arrow"/></svg></span></a>
@@ -109,20 +109,13 @@
  </div>
 </section>
 </main>
-<footer class="house" id="visit-cafe">
+<footer class="house" id="visit-cafe" aria-labelledby="visit-title">
  <div class="street">
   <div class="invitation">
-   <div class="eyeline">Bengaluru, India</div>
-   <h2>Meet us in<br><i>Kambipura.</i></h2>
-   <p class="address">Hotel Grand Palais<br>1001/1009, Kengeri Hobli<br>Kambipura, Bengaluru 560074</p>
-   <a class="map" href="https://maps.app.goo.gl/sU6mR7VoZjyrYY5B6?g_st=iw" rel="noopener" target="_blank">Get directions <svg><use href="#arrow"/></svg></a>
-  </div>
-  <div class="mapPanel"><iframe title="Art of Indulgence at Hotel Grand Palais, Kambipura on Google Maps" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?cid=8386795175817104097&amp;output=embed"></iframe></div>
- </div>
- <div class="facadeRow">
+   <div class="facadeRow">
   <svg class="storefront" viewBox="0 0 600 355" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <defs>
-   <g id="pot"><path d="M-21 -50H21L15 0H-15Z" fill="var(--ivy)"/><path d="M-19 -39H19M-14 -32L-11 -6M-5 -32L-4 -6M5 -32L4 -6M14 -32L11 -6"/>
+   <g id="pot"><path d="M-21 -50H21L15 0H-15Z" fill="var(--sage)"/><path d="M-19 -39H19M-14 -32L-11 -6M-5 -32L-4 -6M5 -32L4 -6M14 -32L11 -6"/>
    <path d="M0 -50Q-8 -77 -28 -94M1 -50Q8 -88 18 -111M3 -51Q16 -71 34 -73M0 -50Q2 -92 -10 -128"/>
    <path d="M-31 -96Q-58 -84 -11 -75Q-15 -94 -31 -96M18 -112Q43 -108 10 -89Q0 -109 18 -112M33 -74Q50 -57 13 -66Q18 -87 33 -74M-10 -130Q12 -124 -4 -96Q-27 -125 -10 -130M-5 -91Q-33 -103 -3 -71Z" fill="currentColor"/></g>
    <g id="shade"><path d="M0 0h34v14a17 17 0 0 1-34 0Z"/></g>
@@ -133,9 +126,9 @@
    <path d="M17 319H580M45 326H229M313 326H550M51 333H133M408 333H530M93 319V53H513V319M87 43H519V54H87Z"/>
    <path d="M114 319V135H267V319M126 299V140H255V299ZM130 222H253M190 142V298M217 205l14 -14M220 212l10 -10M144 266l18 -18"/>
    <path d="M311 319V220a84 84 0 0 1 168 0V319M322 318V220a73 73 0 0 1 146 0V318ZM395 148V318M322 220H468M334 180l61 40 60 -40M357 158l38 62 37 -62"/>
-   <g class="cafeDoor"><path d="M331 229H387V305H331ZM404 229H460V305H404Z" fill="var(--ivy)"/><path d="M378 257V278M412 257V278M345 260l12 -12M349 268l12 -12"/></g>
+   <g class="cafeDoor"><path d="M331 229H387V305H331ZM404 229H460V305H404Z" fill="var(--sage)"/><path d="M378 257V278M412 257V278M345 260l12 -12M349 268l12 -12"/></g>
    <use href="#lamp" x="158" y="112"/><use href="#lamp" x="222" y="112"/>
-   <g fill="var(--ivy)"><path d="M93 54H513L541 106H65Z"/>
+   <g fill="var(--sage)"><path d="M93 54H513L541 106H65Z"/>
    <path d="M93 54L65 106H99L123 54Z" /><use href="#shade" x="65" y="106" />
 <path d="M123 54L99 106H133L153 54Z" fill="currentColor"/><use href="#shade" x="99" y="106" fill="currentColor"/>
 <path d="M153 54L133 106H167L183 54Z" /><use href="#shade" x="133" y="106" />
@@ -152,24 +145,28 @@
 <path d="M483 54L507 106H541L513 54Z" fill="currentColor"/><use href="#shade" x="507" y="106" fill="currentColor"/>
    </g>
    <path d="M105 43V34H501V43M527 57v-43h43M561 17v17"/>
-   <g class="swing"><circle cx="561" cy="57" r="23" fill="var(--ivy)"/><svg x="544" y="50" width="34" height="14" stroke="none" viewBox="0 0 103 42"><use href="#aoi"/></svg></g>
+   <g class="swing"><circle cx="561" cy="57" r="23" fill="var(--sage)"/><svg x="544" y="50" width="34" height="14" stroke="none" viewBox="0 0 103 42"><use href="#aoi"/></svg></g>
    <g transform="translate(51 319)"><use href="#pot"/></g><g transform="translate(511 319) scale(.83)"><use href="#pot"/></g>
   </g>
-  <g class="cafeTable" fill="var(--ivy)">
+  <g class="cafeTable" fill="var(--sage)">
    <path d="M155 238H268V247H155ZM207 247H216V313H207ZM185 313H238V319H185Z"/>
    <use href="#chair" x="125" y="267"/><use href="#chair" transform="translate(302 267) scale(-1 1)"/>
    <path d="M193 219h31q-1 17-16 17t-15-17ZM225 222q16 0 1 10h-6M188 236H230" fill="currentColor"/>
    <g class="steam" fill="none"><path d="M202 212q-8-6 0-12t0-12M214 212q-8-6 0-12t0-12"/></g>
   </g></svg>
  </div>
- <div class="houseLinks">
-  <a class="seal" href="index.html" aria-label="Art of Indulgence home"><svg viewBox="0 0 103 42"><use href="#aoi"/></svg><i>Art of Indulgence</i></a>
-  <div class="pages"><a href="about.html">About</a><a href="menu.html">Menu</a><a href="https://www.instagram.com/artofindulgence_official/" target="_blank" rel="noopener">Instagram ↗</a></div>
-  <button id="home" aria-label="Back to top">↑</button>
+   <h2 id="visit-title">Meet us in<br><i>Kambipura.</i></h2>
+   <address class="address">Hotel Grand Palais<br class="shortLine"><span class="longLine">, </span>1001/1009, Kengeri Hobli<br>Kambipura, Bengaluru 560074</address>
+  </div>
+  <div class="mapPanel"><iframe title="Art of Indulgence at Hotel Grand Palais, Kambipura on Google Maps" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?cid=8386795175817104097&amp;output=embed"></iframe></div>
+  <div class="visitLinks">
+   <a class="map" href="https://maps.app.goo.gl/sU6mR7VoZjyrYY5B6?g_st=iw" rel="noopener" target="_blank">Get directions <svg><use href="#arrow"/></svg></a>
+   <a class="social" href="https://www.instagram.com/artofindulgence_official/" target="_blank" rel="noopener">Instagram <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
  </div>
 </footer>
 <div class="curtain" aria-hidden="true"><div class="mark"><svg viewBox="-1 -1 105 44"><use href="#letter-a" fill-rule="evenodd"/><circle cx="65" cy="21" r="14.5" fill="none" stroke="currentColor" stroke-width="13" pathLength="1" transform="rotate(-90 65 21)"/><use href="#letter-i"/></svg><i>Art Of Indulgence</i></div></div>
 
-<script src="assets/gsap.min.js"></script><script src="assets/ScrollTrigger.min.js"></script><script src="assets/menu.js"></script><script src="site.js"></script><script src="assets/beans.js"></script>
+<script src="assets/gsap.min.js"></script><script src="assets/ScrollTrigger.min.js"></script><script src="assets/menu.js"></script><script src="assets/lenis.min.js"></script><script src="site.js"></script><script src="assets/beans.js"></script>
 <script src="story.js"></script>
 </body></html>
