@@ -3,73 +3,106 @@
 .aboutNav:hover,.menu:hover{text-decoration:underline;text-underline-offset:5px}
 .eyeline{font:650 11px/1.4 DM,sans-serif;letter-spacing:.15em;text-transform:uppercase}
 .storyLink,.map{display:inline-flex;align-items:center;justify-content:space-between;gap:36px;font:620 clamp(16px,1.35vw,22px) DM;border-bottom:1px solid;min-height:48px}
-.storyLink svg,.map svg,.photo svg{rotate:-45deg;transition:translate .32s}
-:is(.storyLink,.map,.photo a):hover svg{translate:3px -3px}
+.storyLink svg,.map svg{rotate:-45deg;transition:translate .32s}
+:is(.storyLink,.map):hover svg{translate:3px -3px}
 :is(.diaryHead,.house,.about) :is(h1,h2) i{font:italic .87em/.95 Caslon,serif;letter-spacing:-.053em}
-.crop{display:block;overflow:hidden;border-radius:3px;position:relative;aspect-ratio:1.08;background:#684334}
-.crop img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 8%;transition:scale .65s cubic-bezier(.23,.7,.2,1)}
-.shot13 .crop img,.shot14 .crop img{object-position:center top}
-.shot8 .crop img{object-position:center 42%}
-.shot11 .crop img{object-position:center bottom;transform:scale(1.23);transform-origin:66% 40%}
-figcaption{display:flex;align-items:center;gap:14px;padding:16px 2px 4px;font:500 clamp(15px,1.2vw,20px)/1.2 DM}
-figcaption svg{margin-left:auto;width:17px;height:17px}
-@media(hover:hover){
- .crop:hover img{scale:1.08}
-}
 .catalog .house{margin-top:6vw}
 .swing{transform-origin:561px 32px;animation:swing 2.8s ease-in-out infinite alternate}
 .steam{animation:steam 2.8s linear infinite}
 @keyframes swing{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
 @keyframes steam{0%{transform:translateY(6px);opacity:0}35%,55%{opacity:1}100%{transform:translateY(-13px);opacity:0}}
-/* The café's story */
-.about{color:var(--coffee)}
-.about header{color:var(--coffee);--pill:var(--coffee);--type:var(--paper)}
-.about header:before{opacity:1;background:linear-gradient(var(--paper) 65%,transparent)}
-.about main{overflow:clip}
-.cover,.chapter{padding:8.8vw var(--edge);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw}
-.cover{min-height:min(100svh,76vw);padding-top:max(150px,12vw);padding-bottom:10vw}
-.cover h1,.chapter h2{font:780 7.45vw/.96 Bric,sans-serif;font-variation-settings:"opsz" 80;letter-spacing:-.018em;margin:.23em 0 .35em -.045em}
-.cover p,.chapter p{max-width:30em;text-wrap:pretty;font:455 clamp(17px,1.5vw,26px)/1.5 DM;letter-spacing:-.015em}
-.coverPhotos,.pair{display:grid;grid-template-columns:1fr;align-items:center}
-.photo{margin:0;padding:1vw 1vw 1.45vw;background:#fff9ed;color:#3b2016;box-shadow:0 2px 4px #33120212,0 14px 38px #37130320;width:min(88%,450px);justify-self:center;rotate:3deg}
-.photo .crop{aspect-ratio:1.03;border-radius:0}
-.photo figcaption{font:italic clamp(14px,1.23vw,22px) Caslon;letter-spacing:-.04em}
-.coverPhotos .photo,.pair .photo{grid-area:1/1;width:61%}
-.coverPhotos .photo:first-child,.pair .photo:first-child{justify-self:start;rotate:-9deg;margin-bottom:24%}
-.coverPhotos .photo:nth-child(2),.pair .photo:nth-child(2){justify-self:end;rotate:8deg;margin-top:36%;width:50%}
-.coverPhotos .shot12 .crop img{object-position:62% 7%}
-.chapter p+p{margin-top:1em}
-.chapter h2{font-size:6.65vw;margin-top:0}
-.chapter:nth-child(even) .prose{grid-column:2;grid-row:1;justify-self:center}
-.lights{background:#e6ccb1}
-.puja{background:#57262a;color:var(--milk)}
-.puja .photo{rotate:5deg;width:min(82%,390px)}
-.coffeeStory{background:#dcdfcc;color:var(--ivy)}
-.coffeeStory .photo{rotate:-5deg}
-.coffeeStory .crop{aspect-ratio:1.3}
-.coffeeStory .crop img{transform:none;object-position:center 94%;transform-origin:center top}
-.prose .storyLink{margin-top:1.5em}
-.storyIntro{position:fixed;inset:0;background:var(--ivy);z-index:10;color:var(--milk);display:grid;place-items:center;pointer-events:none;visibility:hidden}
+/* Four scenes share one doorway. Without motion each is a full, readable page. */
+.about{color:var(--coffee);background:var(--street);overflow-anchor:none}
+.about header.tucked:not(:focus-within){translate:0 -220%}
+.about header{transition:translate .3s,color .16s;color:var(--coffee);--pill:var(--coffee);--type:var(--paper)}
+.about header.over{color:var(--milk);--pill:var(--milk);--type:var(--coffee)}
+.about header:before{opacity:0}
+.about header.atFooter:before,.still .about header.over:before{opacity:1;background:linear-gradient(#122b24 70%,transparent)}
+.still .about header:not(.over):before{opacity:1;background:linear-gradient(#f6dcbbf0 52%,transparent)}
+.memoir{--peach:#f6dcbb;--apricot:#f7bc84;--berry:#64232d;--frame:max(100svh,490px)}
+.book{isolation:isolate}
+.chapter{min-height:var(--frame);display:grid;grid-template-columns:48% 52%;align-items:center;padding:clamp(85px,12svh,150px) 5.3vw 5svh 7vw;background:var(--peach);position:relative}
+.lights{background:var(--apricot)}
+.puja{background:var(--berry);color:var(--milk)}
+.coffeeStory{background:var(--street);color:var(--milk)}
+.prose{z-index:2;max-width:42vw}
+.prose .eyeline{display:flex;align-items:center;gap:16px;font-size:clamp(11px,.9vw,17px)}
+.prose .eyeline span{font-weight:500;letter-spacing:.08em;display:flex;align-items:center;gap:16px;font-variant-numeric:tabular-nums}
+.prose .eyeline span:before{content:"";height:1px;width:clamp(36px,4vw,90px);background:currentColor}
+.prose :is(h1,h2){font:780 min(7.45vw,13svh)/.96 Bric,sans-serif;font-variation-settings:"opsz" 80;letter-spacing:-.03em;margin:.23em 0 .33em -.04em;white-space:nowrap}
+.lights .prose h2{font-size:min(6.5vw,12svh)}
+.about .prose :is(h1,h2) i{color:#993724}
+.about .lights .prose h2 i{color:#79271b}
+.about .puja .prose h2 i,.about .coffeeStory .prose h2 i{color:#ffcb96}
+.prose p{max-width:min(34vw,28em);font:460 clamp(16px,1.44vw,28px)/1.48 DM;letter-spacing:-.018em;text-wrap:pretty}
+.prose p a{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 55%,transparent)}
+.prose p a:hover{text-decoration-thickness:2px;text-decoration-color:currentColor}
+.prose .storyLink{margin-top:1.25em}
+.drawing{width:100%;height:auto;max-height:78svh;overflow:visible;justify-self:center;color:#ae432c;pointer-events:none}
+.puja .drawing,.coffeeStory .drawing{color:#ffcc8a}
+.pageTurn{display:none}
+.playing{height:calc(var(--frame) * 4)}
+.playing .book{position:sticky;top:0;height:var(--frame);overflow:clip;background:var(--peach)}
+.playing .chapter{position:absolute;inset:0;background:none;pointer-events:none}
+.playing .chapter[inert] .prose{visibility:hidden}
+.playing .blessingArt,.playing .coffeeArt{clip-path:circle(100% at 50% 50%)}
+.playing .chapter:not([inert]) .prose{pointer-events:auto}
+.playing .cover .drawing{z-index:1}
+.playing .pageTurn{display:grid;place-items:center;position:absolute;z-index:4;bottom:6svh;left:7vw;width:clamp(46px,4vw,74px);aspect-ratio:1;border-radius:100%;border:1px solid;transition:background .25s}
+.pageTurn svg{rotate:90deg;width:48%;height:auto;aspect-ratio:1;animation:nudge 1.5s ease-in-out infinite}
+.pageTurn:hover{background:#ffffff42}
+.pageTurn.pale{color:var(--milk)}
+@keyframes nudge{50%{translate:0 4px}}
+.doorSign{transform-origin:435px 321px;animation:hang 2.9s ease-in-out infinite alternate}
+@keyframes hang{from{rotate:-6deg}to{rotate:5deg}}
+.glints use{transform-origin:center;transform-box:fill-box;animation:twinkle 2.4s ease-in-out infinite alternate}
+.glints use:nth-child(odd){animation-delay:-1.5s}
+.fire{transform-origin:320px 423px;animation:flicker .8s ease-in-out infinite alternate}
+@keyframes flicker{from{transform:skewX(3deg) scaleY(.94)}to{transform:skewX(-3deg) scaleY(1.04)}}
+.vapour path{animation:steam 2.7s ease-in-out infinite}
+.vapour path:nth-child(2){animation-delay:-1.7s}
+.vapour path:last-child{animation-delay:-.85s}
+.storyIntro{position:fixed;inset:0;background:var(--street);z-index:10;color:var(--milk);display:grid;place-items:center;pointer-events:none;visibility:hidden}
 .storyIntro svg{width:clamp(110px,13vw,230px);height:auto}
+@media(max-aspect-ratio:1/1){
+ .memoir{--frame:max(100svh,568px)}
+ .chapter{grid-template-columns:1fr;grid-template-rows:1fr auto;justify-items:center;text-align:center;padding:clamp(70px,10svh,125px) 5vw 3svh}
+ .prose{max-width:90vw}
+ .prose .eyeline{justify-content:center;font-size:clamp(10px,1.7vw,14px)}
+ .prose :is(h1,h2){font-size:min(15.8vw,8.1svh);margin:.22em 0 .27em}
+ .lights .prose h2{font-size:min(14.1vw,7.6svh)}
+ .prose p{font-size:clamp(15px,2svh,22px);line-height:1.37;max-width:min(87vw,27em);margin:auto;text-wrap:balance}
+ .prose .storyLink{margin-top:.35em;min-height:44px}
+ .drawing{max-height:min(48svh,88vw);width:100%}
+ .playing .chapter{padding-bottom:max(60px,7.8svh)}
+ .playing .pageTurn{bottom:1.55svh;left:50%;translate:-50% 0;width:44px}
+}
+@media(max-height:720px) and (orientation:portrait){
+ .drawing{max-height:38svh}
+ .prose p{font-size:clamp(14px,2.25svh,16px)}
+}
+@media(max-height:620px) and (orientation:landscape){
+ .memoir{--frame:max(100svh,320px)}
+ .chapter{padding:62px 3vw 2svh 5vw;grid-template-columns:51% 49%}
+ .prose{max-width:48vw}
+ .prose :is(h1,h2){font-size:min(8vw,13svh);margin:.2em 0}
+ .lights .prose h2{font-size:min(7vw,12svh)}
+ .prose p{font-size:clamp(13px,1.85vw,17px);line-height:1.32;max-width:45vw}
+ .prose .storyLink{margin:0;font-size:14px;min-height:40px}
+ .drawing{max-height:72svh}
+ .playing .pageTurn{right:2.5vw;left:auto;bottom:auto;top:max(74px,21svh);translate:none}
+}
+@media(min-aspect-ratio:2/1) and (min-height:621px){
+ .playing .pageTurn{right:3vw;left:auto}
+}
 @media(max-width:950px){
  .aboutNav{font-size:13px}
- .photo figcaption{font-size:13px;gap:4px}
 }
 @media(max-width:720px){
  header{gap:6px}header nav{gap:12px}.menu,.aboutNav{font-size:13px}
  header .order{padding-inline:12px;gap:6px;white-space:nowrap}
  header .brand{width:58px}
 
- .cover,.chapter{display:flex;flex-direction:column;align-items:stretch;gap:40px;padding-block:94px 70px}
- .cover{padding-top:114px;padding-bottom:58px}
- .cover h1,.chapter h2{font-size:14vw}
- .cover p,.chapter p{font-size:17px}
- .photo{padding:10px 10px 16px;align-self:center}
- .photo figcaption{padding:10px 0 0;font-size:clamp(12px,3.1vw,18px)}
- .pair,.coverPhotos{width:96%;align-self:center;max-width:480px}
- .pair .photo,.coverPhotos .photo{padding:7px 7px 12px}
- .pair .photo svg,.coverPhotos .photo svg{display:none}
- .pair .photo figcaption,.coverPhotos .photo figcaption{font-size:clamp(11px,3vw,16px)}
 }
 @media(max-width:420px){
  header nav{gap:9px}
@@ -83,11 +116,6 @@ figcaption svg{margin-left:auto;width:17px;height:17px}
  header .brand i{font-size:6px}
 }
 
-
-.coffeeStory .photo{rotate:0deg;background:transparent;box-shadow:none;padding:0}
-.coffeeStory .crop{aspect-ratio:1.05;border-radius:50% 50% 4px 4px}
-.coffeeStory .crop img{object-position:center 100%;transform:scale(1.28);transform-origin:center 47%}
-.coffeeStory figcaption{padding-top:20px;border-bottom:1px solid;padding-bottom:12px}
 
 /* The kitchen colour continues into the afternoon sky. */
 :root{--street:#183b31}
