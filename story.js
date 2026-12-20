@@ -89,6 +89,10 @@
    .to(book,{backgroundColor:'#183b31',duration:.64},2.18);
   chapters.forEach((section,i)=>{
    const copy=section.querySelector('.prose');
+   const prints=section.querySelectorAll('.memory');
+   const drift={xPercent:n=>(n||prints.length===1)?-16:16,yPercent:12,rotation:n=>n?-6:6,scale:.72,opacity:0};
+   if(i)story.fromTo(prints,drift,{xPercent:0,yPercent:0,rotation:(_,el)=>parseFloat(getComputedStyle(el).getPropertyValue('--lean')),scale:1,opacity:1,stagger:.04,duration:.25,ease:'power2.out'},i-.5);
+   if(i<3)story.to(prints,{...drift,stagger:.04,duration:.25,ease:'power2.in'},i+.21);
    if(i)story.from(copy,{yPercent:2,duration:.24,ease:'power2.out'},i-.5);
    if(i<3)story.to(copy,{yPercent:-2,duration:.24,ease:'power2.in'},i+.26);
   });
@@ -163,7 +167,8 @@
     .set('.storyIntro',{autoAlpha:0})
     .from('.cover .prose>*',{y:44,opacity:0,stagger:.065,ease:'power3.out',duration:.63},.36)
     .from('.doorFrame,.leftDoor,.rightDoor',{y:108,opacity:0,duration:.6,ease:'power3.out'},.36)
-    .from('.leftPot,.rightPot',{y:54,opacity:0,duration:.46,ease:'back.out(1.6)'},.56);
+    .from('.leftPot,.rightPot',{y:54,opacity:0,duration:.46,ease:'back.out(1.6)'},.56)
+    .from('.cover .memory',{yPercent:18,scale:.73,opacity:0,duration:.46,ease:'back.out(1.4)',stagger:.08},.64);
    for(const event of ['pointerdown','keydown','touchstart','wheel'])addEventListener(event,()=>intro.progress(1),{once:true,passive:true});
   }
  }
