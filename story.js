@@ -2,25 +2,7 @@
  const root=document.documentElement;
  const $=selector=>document.querySelector(selector);
  const still=()=>root.classList.contains('still');
- const film=$('.film'),about=$('.about');
- if(film){
-  const [prev,next]=document.querySelectorAll('.filmControls button');
-  function sync(){
-   prev.disabled=film.scrollLeft<2;
-   next.disabled=film.scrollLeft+film.clientWidth>=film.scrollWidth-2;
-  }
-  function turn(dir){
-   const step=film.children[1].offsetLeft-film.children[0].offsetLeft;
-   film.scrollBy({left:dir*step,behavior:still()?'instant':'smooth'});
-  }
-  prev.onclick=()=>turn(-1);next.onclick=()=>turn(1);
-  film.addEventListener('scroll',sync,{passive:true});
-  film.addEventListener('keydown',e=>{
-   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();turn(e.key==='ArrowRight'?1:-1)}
-  });
-  new ResizeObserver(sync).observe(film);sync();
- }
-
+ const about=$('.about');
  gsap.registerPlugin(ScrollTrigger);
  let scene;
  function setup(){
@@ -28,14 +10,35 @@
   if(still())return;
   scene=gsap.context(()=>{
    const scrub=(trigger,start='top bottom',end='center 62%')=>({trigger,start,end,scrub:.35,invalidateOnRefresh:true});
-   if(film){
-    const album=gsap.timeline({scrollTrigger:scrub('#visit','top bottom','top 7%'),defaults:{ease:'power2.out'}});
-    album.from('.diaryHead h2',{xPercent:-22,rotation:-5},0)
-      .from('.diaryHead i',{yPercent:65,rotation:19},.04)
-      .from('.diaryHead p',{y:50,opacity:.15},.05)
-      .from('.shot',{xPercent:i=>i===0?53:i===1?-18:-72,yPercent:i=>i%2?32:20,rotation:i=>i%2?-19:24,scale:.81,stagger:.03,duration:.82},0);
-    gsap.fromTo('.shot:not(.shot11) img',{scale:1.16},{scale:1,ease:'none',scrollTrigger:scrub('#visit','top 75%','bottom 55%')});
-    gsap.to('.diaryHead',{yPercent:-23,ease:'none',scrollTrigger:scrub('#visit','top top','bottom top')});
+   if($('#visit')){
+    // Keep the kitchen and storefront on the same scroll clock.
+    const arrive=gsap.timeline({scrollTrigger:scrub('#visit','top bottom','top top'),defaults:{ease:'power2.out'}});
+    arrive.from('.diaryHead span',{xPercent:-48,rotation:-12},0)
+      .from('.diaryHead i',{xPercent:42,rotation:11},0)
+      .from('.diaryHead a',{y:36,opacity:0},.07)
+      .from('.storefront',{yPercent:32,scale:.76,transformOrigin:'50% 91%'},.12)
+      .from('.palms',{yPercent:38},.06)
+      .from('.awning,.shade',{scaleY:.07,transformOrigin:'50% 0%',ease:'back.out(1.35)'},.32)
+      .from('.cafeTable',{x:-112,opacity:0},.33);
+    const dusk=gsap.timeline({scrollTrigger:{...scrub('#visit','top top','bottom bottom'),scrub:.16},defaults:{ease:'none',duration:1}});
+    dusk.from('.sun',{y:()=>-$('.dusk').offsetHeight*.36,xPercent:14},0)
+      .to('.sun',{opacity:0,duration:.24},.49)
+      .from('.sunset',{backgroundColor:'rgba(255,139,85,0)',duration:.3},0)
+      .from('.night',{opacity:0,duration:.72,ease:'power1.inOut'},.1)
+      .from('.moon',{opacity:0,duration:.16},.31)
+      .from('.moon',{y:()=>innerHeight*.56,rotation:-64,duration:.72,ease:'power2.out'},.28)
+      .from('.clouds',{xPercent:9,opacity:.86},0)
+      .from('.stars',{opacity:0,duration:.49},.42)
+      .from('.diaryHead',{color:'#35160f',duration:.465,ease:t=>t<1?0:1},0)
+      .from('.skyline',{yPercent:20,color:'#cc7f54'},0)
+      .from('.grove',{scale:1.13,transformOrigin:'50% 100%'},0)
+      .from('.palms',{scale:1.12,transformOrigin:'50% 100%'},0)
+      .to('.pavement',{backgroundColor:'#855241',borderTopColor:'#c98c6c'},0)
+      .from('.eveningShade',{opacity:0,duration:.48},.26)
+      .from('.lamplight,.lightPool',{opacity:0,duration:.18},.53)
+      .from('.litRoom',{opacity:0,stagger:{amount:.24,from:'center'},duration:.14},.53)
+      .from('.auto',{x:()=>innerWidth,ease:'power1.out',duration:.84},.16);
+    gsap.fromTo('.auto',{xPercent:0},{xPercent:()=>-110-100*parseFloat(getComputedStyle($('.auto')).left)/$('.auto').getBoundingClientRect().width,ease:'power1.in',scrollTrigger:scrub('.house','top bottom','top 55%')});
    }
    if(about){
     gsap.to('.coverPhotos',{yPercent:-22,rotation:7,ease:'none',scrollTrigger:scrub('.cover','top top','bottom top')});
@@ -46,15 +49,17 @@
      gsap.fromTo(section.querySelectorAll('.crop img'),{scale:section.matches(".coffeeStory")?1.48:1.11},{scale:section.matches(".coffeeStory")?1.28:1,ease:'none',scrollTrigger:scrub(section,'top bottom','bottom top')});
     });
    }
-   gsap.timeline({scrollTrigger:scrub('.house','top bottom','clamp(center 61%)')})
-    .from('.invitation h2,.address',{y:56,opacity:.32,stagger:.065},0)
-    .from('.mapPanel',{y:68,rotation:4,scale:.94},0)
-    .from('.street .invitation h2 i',{opacity:.3},.13);
-   gsap.timeline({scrollTrigger:scrub('.facadeRow','clamp(top bottom)','clamp(center 80%)')})
-    .from('.facade',{y:58,scale:.8,transformOrigin:'50% 100%'},0)
-    .from('.facade > path',{strokeDasharray:1600,strokeDashoffset:1600,duration:.62,stagger:.04},0)
-    .from('.cafeTable',{x:-98,opacity:0},.16);
-   gsap.from('.visitLinks>*',{y:40,opacity:.1,stagger:.08,scrollTrigger:scrub('.visitLinks','clamp(top bottom)','clamp(bottom 93%)')});
+   gsap.timeline({scrollTrigger:scrub('.house','top bottom','clamp(center 58%)')})
+    .from('.invitation h2',{y:76,rotation:-4,transformOrigin:'0 100%'},0)
+    .from('.invitation h2 i',{xPercent:-16,opacity:.2},.08)
+    .from('.address',{y:40,opacity:.2},.12)
+    .from('.mapPanel',{y:87,scale:.89,transformOrigin:'50% 100%'},.06)
+    .from('.valance',{scaleY:.1,ease:'back.out(1.3)'},.18);
+   gsap.timeline({scrollTrigger:scrub('.visitLinks','clamp(top bottom)','clamp(bottom 86%)')})
+    .from('.visitLinks a',{y:32,opacity:.25,stagger:.06},0)
+    .from('.signoff span',{scaleX:0},.1)
+    .from('.signoff svg',{rotation:-12,scale:.4,ease:'back.out(2)'},.28);
+
   });
  }
  if(about){

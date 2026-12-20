@@ -169,7 +169,7 @@ function paint(){
 function headerTone(){
  const k=$('#kitchen').getBoundingClientRect().top,visit=$('#visit').getBoundingClientRect().top;
  const galleryDark=still?gallery.getBoundingClientRect().top<60:scene.progress>1.64;
- const dark=galleryDark&&k>60||visit<60&&$('.house').getBoundingClientRect().top>60;
+ const dark=galleryDark&&k>60||visit<(still?60:-scene.h*.395);
  header.classList.toggle('over',dark);
  header.classList.toggle('solid',!dark&&scrollY>scene.h*.93&&k<scene.h);
 }
@@ -212,7 +212,8 @@ $('.brand').onclick=home;
 motion.onclick=()=>{
  intro?.progress(1);flip?.progress(1);gsap.killTweensOf(spin);gsap.killTweensOf(scene,'sweet');scene.sweet=+(root.dataset.dish==='dessert');
  const anchor=[$('.house'),$('#visit'),$('#kitchen')].find(el=>el.getBoundingClientRect().top<innerHeight*.65);
- const offset=anchor?.getBoundingClientRect().top;
+ const top=anchor?.getBoundingClientRect().top;
+ const offset=anchor?.id==='visit'&&!still?Math.max(0,top):top;
  const current=still?Math.round(scrollY/scene.h):scene.progress>1.68?2:scene.progress>.55?1:0;
  const selected=flavour;
  still=!still;root.classList.toggle('still',still);
@@ -308,14 +309,12 @@ function kitchenMotion(){
   .from('.courseList',{y:60},.08)
   .from('.dinner',{xPercent:40,scale:.74},0)
   .fromTo('.tray',{borderBottomLeftRadius:'0% 0%',borderBottomRightRadius:'0% 0%'},{borderBottomLeftRadius:'50% 9%',borderBottomRightRadius:'50% 9%',ease:'none'},0);
- for(const target of ['#kitchen','#visit']){
-  gsap.fromTo(target,{'--edge-lift':.15},{'--edge-lift':1.42,ease:'none',scrollTrigger:{trigger:target,start:'bottom bottom',end:'bottom 5%',scrub:.18}});
- }
  gsap.timeline({scrollTrigger:scrub('top bottom','bottom top'),defaults:{ease:'none'}})
   .fromTo('.dinner',{rotation:-122},{rotation:128},0)
   .fromTo('.noodles',{rotation:-60},{rotation:81},0)
   .fromTo('.basil',{rotation:-84,scale:.85},{rotation:114,scale:1.16},0)
   .fromTo('.linen',{yPercent:12},{yPercent:-12},0);
+ gsap.fromTo('.linen',{xPercent:0},{xPercent:()=>matchMedia('(max-aspect-ratio:9/10),(max-width:700px)').matches?0:140,ease:'power2.inOut',scrollTrigger:scrub('bottom bottom','bottom 35%')});
 }
 setup();
 startIntro();
